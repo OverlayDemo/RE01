@@ -1,0 +1,111 @@
+/* RealityLink AI - Professional Dashboard Styles */
+
+/* 1. Custom Smooth Transitions */
+* {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. Glassmorphism for Modals */
+.backdrop-blur-sm {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.scale-in-center {
+    animation: scale-in-center 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+@keyframes scale-in-center {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 3. High-End Sidebar Gradient */
+aside {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 4. Soft UI Shadows for Cards */
+.shadow-sm {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+.bg-white:hover {
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* 5. Custom Scrollbar for the Table */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* 6. Dashboard Button Glow */
+button.bg-indigo-600 {
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+}
+
+button.bg-indigo-600:hover {
+    box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.4);
+}
+
+/* 7. Input Focus Styling */
+input:focus {
+    border-color: #6366f1 !important;
+    background-color: #fff !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* 8. Table Design Polish */
+th {
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+td {
+    vertical-align: middle;
+}
+
+/* 9. Success Badge Pulse */
+.bg-emerald-100 {
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-emerald-100::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(16, 185, 129, 0.1);
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 0.3; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealityLink AI | Owner Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <div class="flex min-h-screen">
+        <aside class="w-64 bg-slate-900 text-white p-6 hidden lg:flex flex-col">
+            <h1 class="text-xl font-bold italic text-indigo-400 mb-10">RealityLink AI</h1>
+            <nav class="space-y-4 flex-1">
+                <a href="#" class="flex items-center gap-3 p-3 bg-indigo-600 rounded-xl">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-400 hover:bg-slate-800 rounded-xl transition">
+                    <i data-lucide="home" class="w-5 h-5"></i> My Properties
+                </a>
+            </nav>
+            <div class="p-4 bg-slate-800 rounded-2xl">
+                <p class="text-xs text-slate-400 mb-2">Owner Account</p>
+                <p class="text-sm font-bold">Nishanth</p>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-6 md:p-10">
+            <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold">Property Overview</h2>
+                    <p class="text-slate-500">Managing your RealityLink listings.</p>
+                </div>
+                <button onclick="toggleModal()" class="bg-indigo-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 hover:bg-indigo-700 shadow-lg transition active:scale-95">
+                    <i data-lucide="plus" class="w-5 h-5"></i> List New Property
+                </button>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <p class="text-slate-500 text-sm mb-1">Total Listings</p>
+                    <h4 id="totalListings" class="text-2xl font-bold">1</h4>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <p class="text-slate-500 text-sm mb-1">AR Engagement</p>
+                    <h4 class="text-2xl font-bold text-indigo-600">Active</h4>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                    <h3 class="font-bold">Active Listings</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left" id="propertyTable">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="p-6 font-semibold">Property Title</th>
+                                <th class="p-6 font-semibold">Location</th>
+                                <th class="p-6 font-semibold">AR Status</th>
+                                <th class="p-6 font-semibold text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50" id="tableBody">
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-6 font-bold text-slate-800">Skyline Residency <span class="block text-xs font-normal text-slate-500 italic">ID: #4920</span></td>
+                                <td class="p-6 text-slate-600">Thrissur</td>
+                                <td class="p-6"><span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">Live</span></td>
+                                <td class="p-6 text-right">
+                                    <button class="text-indigo-600 p-2 hover:bg-indigo-50 rounded-lg"><i data-lucide="qr-code"></i></button>
+                                    <button onclick="deleteRow(this)" class="text-rose-500 p-2 hover:bg-rose-50 rounded-lg ml-2"><i data-lucide="trash-2"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="listingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-[32px] w-full max-w-lg p-8 shadow-2xl scale-in-center">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">New Listing</h3>
+                <button onclick="toggleModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x"></i></button>
+            </div>
+            
+            <form id="propertyForm" class="space-y-5">
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-2 block">Property Title</label>
+                    <input type="text" id="propTitle" required placeholder="e.g. Malabar Heights" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-2 block">Location</label>
+                    <input type="text" id="propLoc" required placeholder="City Name" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none">
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-2 block">Kroscloud AR Link</label>
+                    <input type="url" id="propLink" placeholder="https://kroscloud.com/..." class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none">
+                </div>
+                <button type="submit" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-bold hover:bg-black shadow-xl transition active:scale-95">
+                    Save Property
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        function toggleModal() {
+            document.getElementById('listingModal').classList.toggle('hidden');
+        }
+
+        // Add Property Logic
+        const form = document.getElementById('propertyForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('propTitle').value;
+            const location = document.getElementById('propLoc').value;
+            const id = Math.floor(Math.random() * 9000) + 1000;
+
+            const tbody = document.getElementById('tableBody');
+            const newRow = `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="p-6 font-bold text-slate-800">${title} <span class="block text-xs font-normal text-slate-500 italic">ID: #${id}</span></td>
+                    <td class="p-6 text-slate-600">${location}</td>
+                    <td class="p-6"><span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">Live</span></td>
+                    <td class="p-6 text-right">
+                        <button class="text-indigo-600 p-2 hover:bg-indigo-50 rounded-lg"><i data-lucide="qr-code"></i></button>
+                        <button onclick="deleteRow(this)" class="text-rose-500 p-2 hover:bg-rose-50 rounded-lg ml-2"><i data-lucide="trash-2"></i></button>
+                    </td>
+                </tr>
+            `;
+
+            tbody.insertAdjacentHTML('beforeend', newRow);
+            lucide.createIcons(); // Re-render icons for new row
+            updateCount();
+            toggleModal();
+            form.reset();
+        });
+
+        function deleteRow(btn) {
+            btn.closest('tr').remove();
+            updateCount();
+        }
+
+        function updateCount() {
+            const count = document.getElementById('tableBody').children.length;
+            document.getElementById('totalListings').innerText = count;
+        }
+    </script>
+</body>
+</html>
